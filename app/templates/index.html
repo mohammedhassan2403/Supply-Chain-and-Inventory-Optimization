@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supply Chain & Inventory Optimization</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background:#0f172a; color:#e5e7eb; font-family:Arial }
+        .container { width:90%; margin:auto }
+        h1 { color:#38bdf8 }
+        .inputs, .cards { display:flex; gap:20px; margin-top:20px }
+        .card { background:#020617; padding:20px; border-radius:10px; width:25% }
+        input, select { padding:6px }
+        button { padding:8px 12px }
+        canvas { background:#020617; border-radius:10px; margin-top:20px }
+        .note { color:#9ca3af; font-size:0.9em }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Supply Chain & Inventory Optimization</h1>
+<p class="note">Decision-support system to reduce stockouts and overstocking.</p>
+
+<form method="POST" class="inputs">
+    <select name="scenario">
+        <option value="normal">Baseline</option>
+        <option value="surge">Demand Surge</option>
+        <option value="delay">Supplier Delay</option>
+    </select>
+
+    <input type="number" step="0.01" name="service_level" value="{{ service_level }}">
+    <input type="number" name="lead_time" value="{{ lead_time }}">
+    <input type="number" step="0.05" name="demand_surge" value="{{ demand_surge }}">
+
+    <button type="submit">Run Planning</button>
+</form>
+
+<div class="cards">
+    <div class="card"><h3>Avg Demand</h3><h2>{{ results.avg_demand }}</h2></div>
+    <div class="card"><h3>Safety Stock</h3><h2>{{ results.safety_stock }}</h2></div>
+    <div class="card"><h3>Reorder Point</h3><h2>{{ results.reorder_point }}</h2></div>
+    <div class="card"><h3>EOQ</h3><h2>{{ results.eoq }}</h2></div>
+</div>
+
+<h3>Demand Forecast (28 Days)</h3>
+<canvas id="chart"></canvas>
+
+<script>
+new Chart(document.getElementById("chart"), {
+    type:"line",
+    data:{
+        labels:[...Array(28).keys()].map(i=>"Day "+(i+1)),
+        datasets:[{ label:"Forecast", data:{{ results.forecast|safe }}, tension:0.3 }]
+    }
+});
+</script>
+
+</div>
+</body>
+</html>

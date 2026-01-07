@@ -1,0 +1,23 @@
+# Core
+numpy
+pandas
+
+# Machine Learning / Time Series
+scikit-learn
+statsmodels
+prophet
+
+# Optimization
+scipy
+ortools
+
+# Flask Web App
+Flask
+Flask-Cors
+
+# Visualization Helpers
+plotly
+
+# Utils
+pyyaml
+tqdm
